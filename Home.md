@@ -2,14 +2,14 @@ Welcome to the dataretriever wiki!
 
 # Example usage
 
-We have following consumption data in the database:
+Database table for consumption data:
 * DataEntry
   *   DataItemId
   *   BeginDate
   *   EndDate
   *   Value
 
-And repository with basic data retrieving functions
+Repository with data retrieving functions needed
 
     ` 
     public class DataEntryRepository : GenericRepository<DataEntry>, IDataEntryRepository
@@ -71,7 +71,7 @@ And repository with basic data retrieving functions
     }
     `
 
-We will need helper class which implements **DataRetrieve.IDataRepository** and handles DataEntry.DataItemId
+Helper class which implements **DataRetrieve.IDataRepository** and handles **DataEntry.DataItemId**
 
     `
     public class DataRetrieveHelper : DataRetrieve.IDataRepository
