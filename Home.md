@@ -11,7 +11,7 @@ We have following consumption data in the database:
 
 And repository with basic data retrieving functions
 
-` 
+    ` 
     public class DataEntryRepository : GenericRepository<DataEntry>, IDataEntryRepository
     {
         public DataEntryRepository(Data.ContextManager contextManager) : base(contextManager)
@@ -69,11 +69,12 @@ And repository with basic data retrieving functions
         }
 
     }
-`
+    `
 
 We will need helper class which implements **DataRetrieve.IDataRepository** and handles DataEntry.DataItemId
 
-`public class DataRetrieveHelper : DataRetrieve.IDataRepository
+    `
+    public class DataRetrieveHelper : DataRetrieve.IDataRepository
     {
         private IDataEntryRepository _repo;
 
@@ -113,13 +114,14 @@ We will need helper class which implements **DataRetrieve.IDataRepository** and 
                 Value = data.Value
             };
         }
-    }`
+    }
+    `
 
 Using DataRetrieve with DataRetrieveHelper
 
-`
+    `
             var retriever = new DataRetrieve.DataRetriever();
-            var helper = new DataRetrieveHelper(this.CreateCrudService<IDataEntryCrudService>()) { 
+            var helper = new DataRetrieveHelper(new DataEntryRepository(context)) { 
                 ItemId = itemId
             };
             
@@ -130,4 +132,4 @@ Using DataRetrieve with DataRetrieveHelper
             parameters.IntervalFullMonths = 2;
 
             var dataToBeReturned = retriever.RetrieveData(helper, parameters);
-`
+    `
