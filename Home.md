@@ -2,7 +2,7 @@ Welcome to the dataretriever wiki!
 
 # Example usage
 
-Database table for consumption data:
+Example database table for consumption data:
 * DataEntry
   *   DataItemId
   *   BeginDate
